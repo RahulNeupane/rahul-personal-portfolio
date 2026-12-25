@@ -1,0 +1,15 @@
+{
+  "name": "rahul-personal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rahul Neupane's personal portfolio website.",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}
