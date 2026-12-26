@@ -158,6 +158,50 @@
     .about-mark-line::before { content: ""; position: absolute; inset: 18%; border: 1px solid var(--cyan); }
     .about-mark-label { position: absolute; top: 25px; left: 25px; color: var(--cyan); font-family: var(--mono); font-size: .65rem; }
 
+    /* Kinetic field note — self-contained, decorative, and intentionally quiet between runs. */
+    .drift-scene { position: absolute; inset: 0; z-index: 2; overflow: hidden; isolation: isolate; contain: layout paint; pointer-events: none; }
+    .drift-scene::before { content: ""; position: absolute; left: 7%; right: 7%; bottom: 19%; height: 1px; background: linear-gradient(90deg, transparent, rgba(117, 231, 237, .34) 18%, rgba(117, 231, 237, .12) 82%, transparent); box-shadow: 0 13px 0 rgba(117, 231, 237, .05); }
+    .drift-scene::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 9%; height: 26%; opacity: .28; background: linear-gradient(105deg, transparent 0 28%, rgba(111, 140, 255, .08) 28% 28.3%, transparent 28.3% 53%, rgba(167, 122, 255, .07) 53% 53.3%, transparent 53.3%); transform: skewX(-28deg); }
+    .drift-car-wrap { position: absolute; z-index: 2; left: 0; bottom: 17%; width: min(520px, 48%); opacity: 0; transform: translate3d(-125%, 13px, 0) rotate(-3deg); transform-origin: 50% 75%; animation: drift-car-run 18s cubic-bezier(.22, .72, .18, 1) infinite; animation-play-state: paused; will-change: transform, opacity; }
+    .about-mark.is-visible .drift-car-wrap { animation-play-state: running; }
+    .about-mark.is-visible .drift-wheel { animation-play-state: running; }
+    .drift-car { position: relative; z-index: 2; display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 15px 11px rgba(0, 0, 0, .28)); }
+    .drift-motion-streak { position: absolute; z-index: 1; left: -12%; height: 2px; border-radius: 100%; background: linear-gradient(90deg, transparent, rgba(117, 231, 237, .7)); filter: blur(1.2px); opacity: 0; animation: drift-streak 18s ease-out infinite; animation-play-state: paused; will-change: transform, opacity; }
+    .about-mark.is-visible .drift-motion-streak { animation-play-state: running; }
+    .drift-motion-streak.one { top: 48%; width: 32%; }
+    .drift-motion-streak.two { top: 56%; left: -3%; width: 24%; animation-delay: -.18s; }
+    .drift-motion-streak.three { top: 62%; left: 5%; width: 17%; height: 1px; animation-delay: -.34s; }
+    .drift-smoke { position: absolute; z-index: 3; left: 7%; bottom: 10%; width: clamp(28px, 7vw, 58px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 52%, rgba(225, 231, 255, .34), rgba(178, 191, 225, .18) 43%, transparent 72%); filter: blur(4px); opacity: 0; animation: drift-smoke 18s ease-out infinite; animation-play-state: paused; will-change: transform, opacity; }
+    .about-mark.is-visible .drift-smoke { animation-play-state: running; }
+    .drift-smoke.a { --smoke-x: -94px; --smoke-y: -36px; --smoke-scale: 1.65; left: 8%; bottom: 9%; }
+    .drift-smoke.b { --smoke-x: -72px; --smoke-y: -54px; --smoke-scale: 1.35; left: 16%; bottom: 15%; width: clamp(23px, 5.5vw, 47px); animation-delay: -.32s; }
+    .drift-smoke.c { --smoke-x: -118px; --smoke-y: -22px; --smoke-scale: 1.25; left: 1%; bottom: 8%; width: clamp(19px, 4.5vw, 39px); animation-delay: -.64s; }
+    .drift-smoke.d { --smoke-x: -62px; --smoke-y: -73px; --smoke-scale: 1.05; left: 24%; bottom: 16%; width: clamp(19px, 4.5vw, 39px); animation-delay: -.84s; }
+    .drift-wheel { transform-box: fill-box; transform-origin: center; animation: drift-wheel-spin .62s linear infinite; animation-play-state: paused; }
+    @keyframes drift-car-run {
+      0%, 6% { opacity: 0; transform: translate3d(-125%, 13px, 0) rotate(-3deg); }
+      10% { opacity: 1; transform: translate3d(-94%, 3px, 0) rotate(-2deg); }
+      25% { opacity: 1; transform: translate3d(-8%, -1px, 0) rotate(.5deg); }
+      33% { opacity: 1; transform: translate3d(28%, -6px, 0) rotate(-1.4deg); }
+      43% { opacity: 1; transform: translate3d(78%, 4px, 0) rotate(2deg); }
+      50%, 56% { opacity: 0; transform: translate3d(128%, 17px, 0) rotate(1deg); }
+      100% { opacity: 0; transform: translate3d(128%, 17px, 0) rotate(1deg); }
+    }
+    @keyframes drift-streak {
+      0%, 10%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scaleX(.45); }
+      15% { opacity: .68; transform: translate3d(-18px, 0, 0) scaleX(.9); }
+      32% { opacity: .35; transform: translate3d(-66px, 0, 0) scaleX(1.2); }
+      47%, 56% { opacity: 0; transform: translate3d(-116px, 0, 0) scaleX(1.5); }
+    }
+    @keyframes drift-smoke {
+      0%, 9%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(.22); }
+      14% { opacity: .68; transform: translate3d(-8px, -4px, 0) scale(.48); }
+      29% { opacity: .5; transform: translate3d(calc(var(--smoke-x) * .42), calc(var(--smoke-y) * .42), 0) scale(.88); }
+      47% { opacity: .22; transform: translate3d(var(--smoke-x), var(--smoke-y), 0) scale(var(--smoke-scale)); }
+      56% { opacity: 0; transform: translate3d(calc(var(--smoke-x) * 1.15), calc(var(--smoke-y) * 1.15), 0) scale(calc(var(--smoke-scale) * 1.15)); }
+    }
+    @keyframes drift-wheel-spin { to { transform: rotate(360deg); } }
+
     /* Education */
     .education-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(48px, 10vw, 160px); align-items: start; }
     .education-aside p { max-width: 300px; color: var(--muted); font-size: .91rem; }
@@ -300,6 +344,11 @@
       .hero-visual { min-height: 560px; }
       .photo-frame { right: 12%; width: min(75%, 420px); }
       .about-mark { min-height: 290px; }
+      .drift-car-wrap { width: min(460px, 62%); bottom: 18%; }
+      .drift-smoke.a { --smoke-x: -74px; --smoke-y: -30px; }
+      .drift-smoke.b { --smoke-x: -58px; --smoke-y: -44px; }
+      .drift-smoke.c { --smoke-x: -90px; --smoke-y: -18px; }
+      .drift-smoke.d { --smoke-x: -50px; --smoke-y: -56px; }
       .life-layout { grid-template-columns: 1fr 1fr; }
       .life-item:nth-child(1) { min-height: 370px; grid-column: 1 / -1; grid-row: auto; }
       .explore-orbit { width: min(100%, 430px); margin-inline: auto; }
@@ -322,6 +371,9 @@
       .hero h1 { font-size: clamp(4.2rem, 19vw, 7.2rem); }
       .hero h1 span:last-child { margin-left: 7%; }
       .hero-visual { min-height: 430px; margin: 0 -4px; }
+      .drift-car-wrap { width: 78%; bottom: 17%; }
+      .drift-scene::before { left: 4%; right: 4%; }
+      .drift-scene::after { left: 7%; right: 7%; }
       .photo-frame { top: 0; right: 8%; width: 74%; box-shadow: 13px 13px 0 rgba(111, 140, 255, .82); }
       .float-label.one { left: 0; }
       .float-label.two { right: 0; bottom: 17%; }
@@ -356,6 +408,8 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
+      .drift-car-wrap { opacity: 1; transform: translate3d(0, 0, 0); }
+      .drift-motion-streak, .drift-smoke { display: none; }
     }
   </style>
 </head>
@@ -426,7 +480,38 @@
             </div>
           </div>
         </div>
-        <div class="about-mark reveal" aria-hidden="true"><div class="about-mark-line"></div><span class="about-mark-label">field notes / 001</span></div>
+        <div class="about-mark reveal" aria-hidden="true">
+          <div class="about-mark-line"></div>
+          <span class="about-mark-label">field notes / 001</span>
+          <div class="drift-scene">
+            <span class="drift-motion-streak one"></span><span class="drift-motion-streak two"></span><span class="drift-motion-streak three"></span>
+            <span class="drift-smoke a"></span><span class="drift-smoke b"></span><span class="drift-smoke c"></span><span class="drift-smoke d"></span>
+            <div class="drift-car-wrap">
+              <svg class="drift-car" viewBox="0 0 640 270" role="img" aria-label="A stylized supercar drifting across the field note">
+                <defs>
+                  <linearGradient id="car-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8fbff"/><stop offset=".22" stop-color="#52dce6"/><stop offset=".62" stop-color="#526ee4"/><stop offset="1" stop-color="#8b4cd4"/></linearGradient>
+                  <linearGradient id="car-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#182b55"/><stop offset="1" stop-color="#090e25"/></linearGradient>
+                  <linearGradient id="car-highlight" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#75e7ed" stop-opacity="0"/></linearGradient>
+                  <filter id="car-blur"><feGaussianBlur stdDeviation="1.1"/></filter>
+                </defs>
+                <g class="car-motion-blur" opacity=".35" filter="url(#car-blur)" transform="translate(-11 2)"><path d="M74 166h431l51 25H46Z" fill="none" stroke="#75e7ed" stroke-width="7"/></g>
+                <g>
+                  <path d="M73 171c24-15 57-25 95-31l53-66c13-16 31-24 51-24h96c33 0 58 12 78 36l38 45 91 21c21 5 32 17 32 32v20H52c-5-16 2-25 21-33Z" fill="url(#car-body)" stroke="#c9fbff" stroke-opacity=".8" stroke-width="3"/>
+                  <path d="M225 77c12-14 26-20 44-20h97c26 0 44 9 61 29l27 35H190Z" fill="url(#car-glass)" stroke="#75e7ed" stroke-opacity=".7" stroke-width="2"/>
+                  <path d="M276 61v58M357 61l8 58" stroke="#75e7ed" stroke-opacity=".35" stroke-width="2"/>
+                  <path d="M100 169h389" stroke="url(#car-highlight)" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M88 180c45 7 94 10 150 10h315c19 0 29-4 38-11" fill="none" stroke="#162557" stroke-width="7"/>
+                  <path d="M528 154h37l26 13-2 7h-56Z" fill="#ec8bc4" opacity=".9"/><path d="M75 156h35l-23 17H64Z" fill="#d8fbff" opacity=".86"/>
+                  <path d="M207 148h80M399 147h85" stroke="#9cffff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                  <path d="M151 134l-30 22M472 132l30 20" stroke="#0d1436" stroke-width="5" opacity=".6"/>
+                  <g class="drift-wheel"><circle cx="177" cy="192" r="39" fill="#090d20" stroke="#75e7ed" stroke-width="4"/><circle cx="177" cy="192" r="18" fill="#334a91" stroke="#d8fbff" stroke-width="3"/><path d="M177 176v32M161 192h32" stroke="#75e7ed" stroke-width="3"/></g>
+                  <g class="drift-wheel"><circle cx="486" cy="192" r="39" fill="#090d20" stroke="#75e7ed" stroke-width="4"/><circle cx="486" cy="192" r="18" fill="#334a91" stroke="#d8fbff" stroke-width="3"/><path d="M486 176v32M470 192h32" stroke="#75e7ed" stroke-width="3"/></g>
+                  <path d="M117 213h59M454 213h59" stroke="#75e7ed" stroke-opacity=".36" stroke-width="4"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
