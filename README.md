@@ -8,6 +8,7 @@ A responsive personal portfolio website for Rahul Neupane, built as a lightweigh
 - Dark/light theme toggle
 - Mobile navigation
 - Scroll-triggered animations
+- Lightweight Three.js supercar drift scene with racing track, smoke particles and cinematic lighting
 - Interactive skills section
 - Project filtering and project details modal
 - Journey timeline
